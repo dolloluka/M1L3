@@ -16,11 +16,15 @@ async def on_ready():
 async def on_message(message):
     if message.author == client.user:
         return
-    if message.content.startswith('$merhaba'):
-        await message.channel.send("Selam!")
-    elif message.content.startswith('$bye'):
+    if message.content.startswith('d merhaba'):
+        await message.channel.send("selam!")
+    elif message.content.startswith('d bye'):
         await message.channel.send("\U0001f642")
     else:
         await message.channel.send(message.content)
+def emoji_olusturucu():
+    emoji = ["\U0001f600", "\U0001f642", "\U0001F606", "\U0001F923"]
+    return random.choice(emoji)
+
 
 client.run(TOKEN)
